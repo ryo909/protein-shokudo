@@ -6,6 +6,18 @@ type FoodDictionaryCardProps = {
 };
 
 export default function FoodDictionaryCard({ food }: FoodDictionaryCardProps) {
+  const categoryLabels = {
+    main: "主菜",
+    side: "副菜",
+    drink: "飲み物",
+    support: "補助"
+  };
+  const weightLabels = {
+    light: "軽め",
+    normal: "ふつう",
+    heavy: "重め"
+  };
+
   return (
     <article className="dictionary-card">
       <div className="dictionary-card-top">
@@ -17,6 +29,11 @@ export default function FoodDictionaryCard({ food }: FoodDictionaryCardProps) {
         <strong>{food.protein}g</strong>
       </div>
       <p>{food.description}</p>
+      <div className="food-meta-row">
+        <span>{categoryLabels[food.category]}</span>
+        <span>最大{food.maxQuantity}個</span>
+        <span>{weightLabels[food.weightLevel]}</span>
+      </div>
       <div className="mini-label">{DICTIONARY_COPY.tagLabel}</div>
       <div className="tag-row">
         {food.tagLabels.map((tag) => (

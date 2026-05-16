@@ -27,7 +27,7 @@ export default function HomeScreen({
   return (
     <main className="app-shell home-screen">
       <header className="noren">
-        {["プ", "ロ", "食", "堂"].map((letter) => (
+        {["本", "日", "営", "業", "中"].map((letter) => (
           <span className="noren-strip" key={letter}>
             <b>{letter}</b>
           </span>

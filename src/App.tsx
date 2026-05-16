@@ -6,8 +6,10 @@ import {
   createQuizChoices,
   getBannedFoods,
   getDailyProteinTarget,
-  getFinalGrade,
+  getFoodSelectionBlockReason,
+  getGradeFromScore,
   getProteinDiff,
+  getResultBreakdown,
   getSelectedProteinTotal,
   hasBannedFood
 } from "./lib/game";
@@ -43,11 +45,8 @@ export default function App() {
   const total = getSelectedProteinTotal(selectedFoods);
   const violation = hasBannedFood(customer, selectedFoods);
   const bannedFoods = getBannedFoods(customer, selectedFoods);
-  const finalGrade = getFinalGrade({
-    target: customer.mealTargetProtein,
-    total,
-    hasViolation: violation
-  });
+  const resultBreakdown = getResultBreakdown(customer, selectedFoods);
+  const finalGrade = getGradeFromScore(resultBreakdown.totalScore);
   const diff = getProteinDiff(customer.mealTargetProtein, total);
   const quizChoices = useMemo(() => createQuizChoices(dailyTarget), [dailyTarget]);
 
@@ -84,7 +83,17 @@ export default function App() {
   };
 
   const addFood = (foodId: string) => {
-    setSelectedFoodIds((ids) => [...ids, foodId]);
+    const food = FOODS.find((item) => item.id === foodId);
+    if (!food) return;
+
+    setSelectedFoodIds((ids) => {
+      const currentFoods = getFoodsByIds(ids);
+      if (getFoodSelectionBlockReason(customer, currentFoods, food)) {
+        return ids;
+      }
+
+      return [...ids, foodId];
+    });
   };
 
   const removeSelectedFood = (index: number) => {
@@ -183,6 +192,7 @@ export default function App() {
         total={total}
         diff={diff}
         grade={finalGrade}
+        breakdown={resultBreakdown}
         bannedFoods={bannedFoods}
         hasViolation={violation}
         onNext={nextCustomer}

@@ -4,7 +4,7 @@ import NoticeBox from "../components/NoticeBox";
 import PrimaryButton from "../components/PrimaryButton";
 import { ACTIVITY_DESCRIPTIONS } from "../data/customers";
 import { ORDER_COPY } from "../data/copy";
-import { formatProtein } from "../lib/game";
+import { formatProtein, getOrderRuleLabels } from "../lib/game";
 import type { Customer } from "../types";
 
 type OrderScreenProps = {
@@ -24,6 +24,8 @@ export default function OrderScreen({
   onBack,
   onAccept
 }: OrderScreenProps) {
+  const orderPoints = getOrderRuleLabels(customer);
+
   return (
     <AppShell title={ORDER_COPY.screenTitle} onBack={onBack}>
       <p className="screen-kicker">
@@ -43,6 +45,14 @@ export default function OrderScreen({
       <NoticeBox title="厨房メモ">
         <p>{ACTIVITY_DESCRIPTIONS[customer.activity]}</p>
       </NoticeBox>
+      <section className="paper-section order-points">
+        <h2>{ORDER_COPY.orderPointsTitle}</h2>
+        <ul>
+          {orderPoints.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      </section>
       <PrimaryButton onClick={onAccept}>{ORDER_COPY.cta}</PrimaryButton>
     </AppShell>
   );

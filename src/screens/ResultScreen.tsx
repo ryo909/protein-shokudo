@@ -6,7 +6,7 @@ import ResultStamp from "../components/ResultStamp";
 import SecondaryButton from "../components/SecondaryButton";
 import { EMPTY_STATES, GRADE_INFO, RESULT_COPY } from "../data/copy";
 import { formatProtein, getRandomResultComment } from "../lib/game";
-import type { Customer, Food, Grade } from "../types";
+import type { Customer, Food, Grade, ResultBreakdown } from "../types";
 
 type ResultScreenProps = {
   customer: Customer;
@@ -15,6 +15,7 @@ type ResultScreenProps = {
   total: number;
   diff: number;
   grade: Grade;
+  breakdown: ResultBreakdown;
   bannedFoods: Food[];
   hasViolation: boolean;
   onNext: () => void;
@@ -30,6 +31,7 @@ export default function ResultScreen({
   total,
   diff,
   grade,
+  breakdown,
   bannedFoods,
   hasViolation,
   onNext,
@@ -39,6 +41,13 @@ export default function ResultScreen({
 }: ResultScreenProps) {
   const info = GRADE_INFO[grade];
   const diffLabel = diff === 0 ? "0g" : `${diff > 0 ? "+" : ""}${diff}g`;
+  const extraComment = hasViolation
+    ? "タンパク質量だけでなく、注文条件も評価に入っています。"
+    : breakdown.proteinScore >= 55 && breakdown.ruleScore < 24
+      ? "量はかなり良いですが、注文らしさでまだ伸ばせます。"
+      : breakdown.ruleScore >= 24 && breakdown.proteinScore < 45
+        ? "注文条件は良い流れです。次は目標gとの差を詰めましょう。"
+        : "量、条件、定食バランスを合わせて総合評価しています。";
 
   return (
     <AppShell title={RESULT_COPY.screenTitle}>
@@ -62,6 +71,26 @@ export default function ResultScreen({
         </div>
       </section>
 
+      <section className="breakdown-card">
+        <h2>評価内訳</h2>
+        <div className="breakdown-row">
+          <span>タンパク質一致度</span>
+          <strong>{breakdown.proteinScore} / 60</strong>
+        </div>
+        <div className="breakdown-row">
+          <span>注文適合</span>
+          <strong>{breakdown.ruleScore} / 30</strong>
+        </div>
+        <div className="breakdown-row">
+          <span>定食バランス</span>
+          <strong>{breakdown.balanceScore} / 10</strong>
+        </div>
+        <div className="breakdown-row total">
+          <span>合計</span>
+          <strong>{breakdown.totalScore} / 100</strong>
+        </div>
+      </section>
+
       {hasViolation ? (
         <NoticeBox tone="warning" title={RESULT_COPY.violationTitle}>
           <p>{RESULT_COPY.violationComment}</p>
@@ -72,6 +101,34 @@ export default function ResultScreen({
       <section className="comment-card">
         <h2>{RESULT_COPY.customerComment}</h2>
         <p>「{getRandomResultComment(grade)}」</p>
+        <p className="comment-note">{extraComment}</p>
+      </section>
+
+      <section className="result-checks">
+        <div>
+          <h2>達成できたこと</h2>
+          {breakdown.matchedChecks.length === 0 ? (
+            <p>まだありません。</p>
+          ) : (
+            <ul>
+              {breakdown.matchedChecks.map((check) => (
+                <li key={check}>{check}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div>
+          <h2>改善したいこと</h2>
+          {breakdown.failedChecks.length === 0 ? (
+            <p>大きな改善点はありません。</p>
+          ) : (
+            <ul>
+              {breakdown.failedChecks.map((check) => (
+                <li key={check}>{check}</li>
+              ))}
+            </ul>
+          )}
+        </div>
       </section>
 
       <LearningMemo lesson={customer.lesson} hint={customer.successHint} />

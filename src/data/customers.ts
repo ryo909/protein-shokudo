@@ -37,6 +37,11 @@ export const CUSTOMERS: Customer[] = [
     line: "一日中座ってたんですが、せめてタンパク質だけはちゃんとしたいです。",
     conditionTags: ["軽め", "昼食", "運動少なめ"],
     preferFoodTags: ["light", "soy", "breakfast"],
+    rules: {
+      maxItems: 3,
+      preferredTags: ["light", "soy"],
+      avoidHeavy: true
+    },
     lesson:
       "活動量が低い人は、筋トレ中の人ほど多くはありません。ただし食事が偏ると不足しやすいので、軽めのタンパク源が便利です。",
     successHint:
@@ -54,6 +59,12 @@ export const CUSTOMERS: Customer[] = [
     line: "今日からジムに通い始めました。筋肉に失礼のない夕食をお願いします。",
     conditionTags: ["筋トレ", "夕食", "しっかり"],
     preferFoodTags: ["main", "highProtein", "meat"],
+    rules: {
+      requiredTags: ["main"],
+      minRequiredTagMatches: 1,
+      maxSupplementCount: 1,
+      maxItems: 4
+    },
     lesson:
       "筋トレ中は、健康維持より多めにタンパク質を考えることがあります。主力食材と微調整食材を組み合わせましょう。",
     successHint:
@@ -72,6 +83,12 @@ export const CUSTOMERS: Customer[] = [
     conditionTags: ["軽め", "ダイエット中", "ステーキなし"],
     bannedFoodTags: ["satisfying"],
     preferFoodTags: ["light", "main", "soy"],
+    rules: {
+      bannedTags: ["satisfying"],
+      preferredTags: ["light", "soy", "highProtein"],
+      maxItems: 4,
+      avoidHeavy: true
+    },
     lesson:
       "ダイエット中でもタンパク質を意識すると、食事の満足感や筋肉維持の考え方につながります。ゲーム内では軽めの食材が高評価です。",
     successHint:
@@ -89,6 +106,12 @@ export const CUSTOMERS: Customer[] = [
     line: "練習終わりです。今なら給食室ごと食べられます。",
     conditionTags: ["部活帰り", "しっかり", "プロテイン1回まで"],
     preferFoodTags: ["main", "highProtein", "satisfying"],
+    rules: {
+      requiredTags: ["main"],
+      minRequiredTagMatches: 1,
+      maxItems: 5,
+      maxSupplementCount: 1
+    },
     lesson:
       "活動量が高い人は、1食でもある程度しっかりしたタンパク質が必要になることがあります。",
     successHint:
@@ -107,6 +130,11 @@ export const CUSTOMERS: Customer[] = [
     conditionTags: ["朝食", "肉なし", "軽め"],
     bannedFoodTags: ["meat"],
     preferFoodTags: ["breakfast", "dairy", "soy", "adjust"],
+    rules: {
+      bannedTags: ["meat"],
+      preferredTags: ["breakfast", "dairy", "adjust", "soy"],
+      maxItems: 4
+    },
     lesson:
       "朝食は少量タンパク質の組み合わせが便利です。卵・納豆・牛乳・ヨーグルトは調整役として使いやすいです。",
     successHint:
@@ -125,6 +153,12 @@ export const CUSTOMERS: Customer[] = [
     conditionTags: ["肉なし", "魚OK", "和食寄り"],
     bannedFoodTags: ["meat"],
     preferFoodTags: ["fish", "japanese", "soy"],
+    rules: {
+      bannedTags: ["meat"],
+      requiredTags: ["fish"],
+      minRequiredTagMatches: 1,
+      maxItems: 4
+    },
     lesson:
       "肉を使わなくても、魚・大豆・卵・乳製品でタンパク質を組み立てられます。",
     successHint:
@@ -143,6 +177,12 @@ export const CUSTOMERS: Customer[] = [
     conditionTags: ["肉なし", "魚なし", "植物性中心"],
     bannedFoodTags: ["meat", "fish"],
     preferFoodTags: ["soy", "plant", "light"],
+    rules: {
+      bannedTags: ["meat", "fish"],
+      requiredTags: ["soy"],
+      minRequiredTagMatches: 2,
+      maxItems: 4
+    },
     lesson:
       "植物性中心の場合、大豆系の食材が主力になります。豆腐・納豆・枝豆を組み合わせるとまとまった量を作れます。",
     successHint:
@@ -161,6 +201,12 @@ export const CUSTOMERS: Customer[] = [
     conditionTags: ["軽い運動", "重すぎない", "昼食"],
     preferFoodTags: ["light", "fish", "main"],
     dislikeFoodTags: ["satisfying"],
+    rules: {
+      preferredTags: ["light", "fish"],
+      avoidHeavy: true,
+      maxItems: 4,
+      maxMainCount: 1
+    },
     lesson:
       "軽い運動でも、普段よりやや多めにタンパク質を意識する場面があります。",
     successHint:
@@ -178,6 +224,12 @@ export const CUSTOMERS: Customer[] = [
     line: "全部プロテインでいいです。噛むことを引退したい。",
     conditionTags: ["筋トレ", "プロテインOK", "食材も使う"],
     preferFoodTags: ["supplement", "main", "highProtein"],
+    rules: {
+      maxSupplementCount: 1,
+      requiredTags: ["main"],
+      minRequiredTagMatches: 1,
+      maxItems: 4
+    },
     lesson:
       "プロテインは便利ですが、食事からタンパク質を取る感覚も大切です。ゲーム内では食材との組み合わせが高評価になります。",
     successHint:
@@ -195,6 +247,9 @@ export const CUSTOMERS: Customer[] = [
     line: "説明はいらん。30gのまかないを作れ。筋肉は数字に正直だ。",
     conditionTags: ["試験", "ぴったり狙い", "自由"],
     preferFoodTags: ["adjust", "main"],
+    rules: {
+      maxItems: 3
+    },
     lesson:
       "食材の数字を覚えてくると、ぴったり定食が作りやすくなります。",
     successHint:

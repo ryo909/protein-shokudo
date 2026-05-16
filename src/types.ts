@@ -19,6 +19,22 @@ export type FoodTag =
 
 export type FoodRole = "adjuster" | "main" | "light" | "support";
 
+export type FoodCategory = "main" | "side" | "drink" | "support";
+
+export type WeightLevel = "light" | "normal" | "heavy";
+
+export type CustomerRule = {
+  bannedTags?: FoodTag[];
+  preferredTags?: FoodTag[];
+  requiredTags?: FoodTag[];
+  minRequiredTagMatches?: number;
+  maxItems?: number;
+  maxMainCount?: number;
+  maxSupplementCount?: number;
+  requiredCategories?: FoodCategory[];
+  avoidHeavy?: boolean;
+};
+
 export type Food = {
   id: string;
   name: string;
@@ -27,6 +43,10 @@ export type Food = {
   tags: FoodTag[];
   tagLabels: string[];
   role: FoodRole;
+  category: FoodCategory;
+  maxQuantity: number;
+  weightLevel: WeightLevel;
+  isSupplement?: boolean;
   shortDescription: string;
   description: string;
   hint: string;
@@ -46,6 +66,7 @@ export type Customer = {
   bannedFoodTags?: FoodTag[];
   preferFoodTags?: FoodTag[];
   dislikeFoodTags?: FoodTag[];
+  rules: CustomerRule;
   lesson: string;
   successHint: string;
 };
@@ -58,6 +79,22 @@ export type GradeInfo = {
   diffRangeLabel: string;
   stampText: string;
   shortComment: string;
+};
+
+export type RuleCheck = {
+  id: string;
+  label: string;
+  passed: boolean;
+  isViolation?: boolean;
+};
+
+export type ResultBreakdown = {
+  proteinScore: number;
+  ruleScore: number;
+  balanceScore: number;
+  totalScore: number;
+  matchedChecks: string[];
+  failedChecks: string[];
 };
 
 export type ScreenName =

@@ -9,6 +9,9 @@ export const FOODS: Food[] = [
     tags: ["egg", "breakfast", "adjust"],
     tagLabels: ["微調整", "朝食", "万能"],
     role: "adjuster",
+    category: "side",
+    maxQuantity: 2,
+    weightLevel: "light",
     shortDescription: "あと5gを埋める定番カード。",
     description:
       "あと少し足りない時に便利な5g調整カード。朝食にも定食にも入れやすく、ぴったり狙いで活躍します。",
@@ -22,6 +25,9 @@ export const FOODS: Food[] = [
     tags: ["soy", "plant", "breakfast", "adjust", "japanese"],
     tagLabels: ["大豆", "和食", "調整"],
     role: "adjuster",
+    category: "side",
+    maxQuantity: 1,
+    weightLevel: "light",
     shortDescription: "8gを足せる和食の調整役。",
     description:
       "8gという絶妙な数字で、ぴったり調整に強い和食カード。卵、豆腐、牛乳と組み合わせやすいです。",
@@ -35,6 +41,9 @@ export const FOODS: Food[] = [
     tags: ["soy", "plant", "light", "japanese"],
     tagLabels: ["大豆", "軽め", "植物性"],
     role: "light",
+    category: "side",
+    maxQuantity: 1,
+    weightLevel: "light",
     shortDescription: "10gをきれいに足せる軽めカード。",
     description:
       "10gを足せる扱いやすい大豆カード。軽めの食事、植物性中心、肉なし条件で使いやすい食材です。",
@@ -48,6 +57,9 @@ export const FOODS: Food[] = [
     tags: ["dairy", "breakfast", "adjust"],
     tagLabels: ["乳製品", "朝食", "調整"],
     role: "adjuster",
+    category: "drink",
+    maxQuantity: 1,
+    weightLevel: "light",
     shortDescription: "朝食に使いやすい7gカード。",
     description:
       "朝食や軽食で使いやすい7gカード。卵や納豆と組み合わせると、20g台の朝食を作りやすくなります。",
@@ -61,6 +73,9 @@ export const FOODS: Food[] = [
     tags: ["dairy", "breakfast", "light", "adjust"],
     tagLabels: ["乳製品", "朝食", "軽め"],
     role: "adjuster",
+    category: "side",
+    maxQuantity: 1,
+    weightLevel: "light",
     shortDescription: "軽く6g足せる朝食カード。",
     description:
       "軽めに6g足せる調整カード。朝食、軽食、ダイエット中の注文と相性がよい食材です。",
@@ -74,6 +89,9 @@ export const FOODS: Food[] = [
     tags: ["dairy", "adjust", "satisfying"],
     tagLabels: ["微調整", "乳製品", "満足"],
     role: "adjuster",
+    category: "side",
+    maxQuantity: 2,
+    weightLevel: "normal",
     shortDescription: "卵と同じ5g調整カード。",
     description:
       "卵と同じく5gを足せる調整カード。少し満足感を足したい時や、あと一歩でぴったりの時に使えます。",
@@ -87,6 +105,9 @@ export const FOODS: Food[] = [
     tags: ["meat", "main", "highProtein"],
     tagLabels: ["主力", "高タンパク", "筋トレ"],
     role: "main",
+    category: "main",
+    maxQuantity: 1,
+    weightLevel: "normal",
     shortDescription: "20gを一気に足せる主力カード。",
     description:
       "一気に20g足せる主力カード。筋トレ客、ダイエット中の人、しっかり食べたい注文で特に活躍します。",
@@ -100,6 +121,9 @@ export const FOODS: Food[] = [
     tags: ["fish", "main", "japanese"],
     tagLabels: ["魚", "主力", "和食"],
     role: "main",
+    category: "main",
+    maxQuantity: 1,
+    weightLevel: "normal",
     shortDescription: "魚系の18g主力カード。",
     description:
       "魚系の主力カード。肉なし条件でも使いやすく、鶏むね肉とは少し違う18gという数字でパズルに変化を出します。",
@@ -113,6 +137,9 @@ export const FOODS: Food[] = [
     tags: ["fish", "main", "convenient", "light"],
     tagLabels: ["魚", "便利", "主力"],
     role: "main",
+    category: "main",
+    maxQuantity: 1,
+    weightLevel: "light",
     shortDescription: "15gを足せる便利カード。",
     description:
       "15g足せる便利カード。コンビニ風の食事や、30g前後を作りたい時に使いやすい食材です。",
@@ -126,6 +153,9 @@ export const FOODS: Food[] = [
     tags: ["meat", "main", "satisfying", "highProtein"],
     tagLabels: ["主力", "満足", "肉"],
     role: "main",
+    category: "main",
+    maxQuantity: 1,
+    weightLevel: "heavy",
     shortDescription: "満足感のある20gカード。",
     description:
       "満足度の高い20gカード。しっかり食べたい注文に合いますが、軽め条件や肉なし条件では注意が必要です。",
@@ -139,6 +169,9 @@ export const FOODS: Food[] = [
     tags: ["soy", "plant", "light", "japanese"],
     tagLabels: ["大豆", "植物性", "軽め"],
     role: "light",
+    category: "side",
+    maxQuantity: 1,
+    weightLevel: "light",
     shortDescription: "植物性で10g足せるカード。",
     description:
       "植物性で10g足せるカード。肉なし・魚なし条件で便利。豆腐や納豆と組み合わせると植物性中心の定食を作れます。",
@@ -152,6 +185,10 @@ export const FOODS: Food[] = [
     tags: ["supplement", "main", "highProtein", "convenient"],
     tagLabels: ["補助", "便利", "使いすぎ注意"],
     role: "support",
+    category: "support",
+    maxQuantity: 1,
+    weightLevel: "light",
+    isSupplement: true,
     shortDescription: "便利な20g補助カード。",
     description:
       "便利に20g足せる補助カード。ただし食堂ゲームとしては、食材と組み合わせた方が高評価になりやすいです。",
