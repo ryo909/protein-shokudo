@@ -1,0 +1,10 @@
+{
+  "name": "プロテイン食堂",
+  "short_name": "プロ食堂",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f0e6c8",
+  "theme_color": "#c0392b",
+  "description": "ぴったりタンパク質定食を作る栄養パズルゲーム。",
+  "icons": []
+}
