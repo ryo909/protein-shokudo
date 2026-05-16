@@ -50,14 +50,16 @@ export default function HomeScreen({
         </div>
       </section>
 
-      <NoticeBox title={HOME_COPY.ownerCommentTitle}>
-        <p>{ownerComment}</p>
-      </NoticeBox>
+      <div className="home-info-grid">
+        <NoticeBox title={HOME_COPY.ownerCommentTitle}>
+          <p>{ownerComment}</p>
+        </NoticeBox>
 
-      <section className="special-board">
-        <span>{HOME_COPY.todaySpecialTitle}</span>
-        <strong>{HOME_COPY.todaySpecialText}</strong>
-      </section>
+        <section className="special-board">
+          <span>{HOME_COPY.todaySpecialTitle}</span>
+          <strong>{HOME_COPY.todaySpecialText}</strong>
+        </section>
+      </div>
 
       <footer className="footer-notice">{APP_COPY.footerNotice}</footer>
     </main>

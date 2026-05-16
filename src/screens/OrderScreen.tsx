@@ -31,29 +31,33 @@ export default function OrderScreen({
       <p className="screen-kicker">
         {customerNumber}/{customerCount}人目の注文伝票
       </p>
-      <CustomerCard customer={customer} dailyTarget={dailyTarget} />
-      <section className="target-ticket">
-        <div>
-          <span>{ORDER_COPY.dailyTargetLabel}</span>
-          <strong>{formatProtein(dailyTarget)}</strong>
+      <div className="order-layout">
+        <CustomerCard customer={customer} dailyTarget={dailyTarget} />
+        <div className="order-side">
+          <section className="target-ticket">
+            <div>
+              <span>{ORDER_COPY.dailyTargetLabel}</span>
+              <strong>{formatProtein(dailyTarget)}</strong>
+            </div>
+            <div>
+              <span>{ORDER_COPY.mealTargetLabel}</span>
+              <strong>{formatProtein(customer.mealTargetProtein)}</strong>
+            </div>
+          </section>
+          <section className="paper-section order-points">
+            <h2>{ORDER_COPY.orderPointsTitle}</h2>
+            <ul>
+              {orderPoints.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </section>
+          <NoticeBox title="厨房メモ">
+            <p>{ACTIVITY_DESCRIPTIONS[customer.activity]}</p>
+          </NoticeBox>
+          <PrimaryButton onClick={onAccept}>{ORDER_COPY.cta}</PrimaryButton>
         </div>
-        <div>
-          <span>{ORDER_COPY.mealTargetLabel}</span>
-          <strong>{formatProtein(customer.mealTargetProtein)}</strong>
-        </div>
-      </section>
-      <NoticeBox title="厨房メモ">
-        <p>{ACTIVITY_DESCRIPTIONS[customer.activity]}</p>
-      </NoticeBox>
-      <section className="paper-section order-points">
-        <h2>{ORDER_COPY.orderPointsTitle}</h2>
-        <ul>
-          {orderPoints.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ul>
-      </section>
-      <PrimaryButton onClick={onAccept}>{ORDER_COPY.cta}</PrimaryButton>
+      </div>
     </AppShell>
   );
 }

@@ -51,45 +51,49 @@ export default function ResultScreen({
 
   return (
     <AppShell title={RESULT_COPY.screenTitle}>
-      <section className="stamp-area">
-        <ResultStamp grade={grade} />
-        <h2>{info.label}</h2>
-      </section>
+      <div className="result-top">
+        <section className="stamp-area">
+          <ResultStamp grade={grade} />
+          <h2>{info.label}</h2>
+        </section>
 
-      <section className="score-table">
         <div>
-          <span>{RESULT_COPY.targetProtein}</span>
-          <strong>{formatProtein(target)}</strong>
-        </div>
-        <div>
-          <span>{RESULT_COPY.servedProtein}</span>
-          <strong>{formatProtein(total)}</strong>
-        </div>
-        <div>
-          <span>{RESULT_COPY.diff}</span>
-          <strong>{diffLabel}</strong>
-        </div>
-      </section>
+          <section className="score-table">
+            <div>
+              <span>{RESULT_COPY.targetProtein}</span>
+              <strong>{formatProtein(target)}</strong>
+            </div>
+            <div>
+              <span>{RESULT_COPY.servedProtein}</span>
+              <strong>{formatProtein(total)}</strong>
+            </div>
+            <div>
+              <span>{RESULT_COPY.diff}</span>
+              <strong>{diffLabel}</strong>
+            </div>
+          </section>
 
-      <section className="breakdown-card">
-        <h2>評価内訳</h2>
-        <div className="breakdown-row">
-          <span>タンパク質一致度</span>
-          <strong>{breakdown.proteinScore} / 60</strong>
+          <section className="breakdown-card">
+            <h2>評価内訳</h2>
+            <div className="breakdown-row">
+              <span>タンパク質一致度</span>
+              <strong>{breakdown.proteinScore} / 60</strong>
+            </div>
+            <div className="breakdown-row">
+              <span>注文適合</span>
+              <strong>{breakdown.ruleScore} / 30</strong>
+            </div>
+            <div className="breakdown-row">
+              <span>定食バランス</span>
+              <strong>{breakdown.balanceScore} / 10</strong>
+            </div>
+            <div className="breakdown-row total">
+              <span>合計</span>
+              <strong>{breakdown.totalScore} / 100</strong>
+            </div>
+          </section>
         </div>
-        <div className="breakdown-row">
-          <span>注文適合</span>
-          <strong>{breakdown.ruleScore} / 30</strong>
-        </div>
-        <div className="breakdown-row">
-          <span>定食バランス</span>
-          <strong>{breakdown.balanceScore} / 10</strong>
-        </div>
-        <div className="breakdown-row total">
-          <span>合計</span>
-          <strong>{breakdown.totalScore} / 100</strong>
-        </div>
-      </section>
+      </div>
 
       {hasViolation ? (
         <NoticeBox tone="warning" title={RESULT_COPY.violationTitle}>

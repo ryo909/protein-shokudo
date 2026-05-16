@@ -13,11 +13,14 @@ export default function HowToScreen({ onBack }: HowToScreenProps) {
 
       <section className="paper-section">
         <h2>{HOWTO_COPY.stepsTitle}</h2>
-        <ol>
-          {HOWTO_COPY.steps.map((step) => (
-            <li key={step}>{step}</li>
+        <div className="howto-steps">
+          {HOWTO_COPY.steps.map((step, index) => (
+            <div className="howto-step" key={step}>
+              <span className="howto-step-number">{index + 1}</span>
+              <p>{step}</p>
+            </div>
           ))}
-        </ol>
+        </div>
       </section>
 
       <section className="paper-section">
